@@ -8,7 +8,7 @@ test.describe('Public SEO and PWA delivery', () => {
     expect(manifest.name).toMatch(/Growthbridge/i);
     expect(manifest.display).toBe('standalone');
     expect(manifest.start_url).toBe('/');
-    expect(manifest.background_color).toBe('#F8FAFC');
+    expect(manifest.background_color).toBe('#123B5D');
     expect(manifest.theme_color).toBe('#123B5D');
     expect(manifest.icons).toEqual(expect.arrayContaining([
       expect.objectContaining({ src: '/icons/icon-192.svg', sizes: '192x192' }),
