@@ -14,11 +14,7 @@ import { ServiceWorkerRegistration } from '@/components/providers/ServiceWorkerR
 import { defaultSeo } from '@/lib/constants/seo';
 import { publicConfig } from '@/lib/config/public';
 
-
-export const viewport: Viewport = {
-  themeColor: '#123b5d',
-  colorScheme: 'light',
-};
+export const viewport: Viewport = { themeColor: '#123B5D', colorScheme: 'light' };
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicConfig.NEXT_PUBLIC_SITE_URL),
@@ -26,7 +22,7 @@ export const metadata: Metadata = {
   description: defaultSeo.description,
   openGraph: defaultSeo.openGraph,
   twitter: defaultSeo.twitter,
-  applicationName: 'Growthbridge',
+  applicationName: 'GrowthBridge',
   manifest: '/manifest.webmanifest',
   appleWebApp: { capable: true, statusBarStyle: 'default', title: 'GrowthBridge' },
   icons: {
@@ -34,60 +30,28 @@ export const metadata: Metadata = {
       { url: '/icons/icon-192.svg', type: 'image/svg+xml', sizes: '192x192' },
       { url: '/icons/icon-512.svg', type: 'image/svg+xml', sizes: '512x512' },
     ],
-    apple: [{ url: '/icons/apple-touch-icon.png', type: 'image/png', sizes: '180x180' }],
+    apple: [{ url: '/icons/apple-touch-icon-v2.png', type: 'image/png', sizes: '180x180' }],
   },
-  authors: [{ name: 'Growthbridge', url: publicConfig.NEXT_PUBLIC_SITE_URL }],
-  creator: 'Growthbridge',
-  publisher: 'Growthbridge',
+  authors: [{ name: 'GrowthBridge', url: publicConfig.NEXT_PUBLIC_SITE_URL }],
+  creator: 'GrowthBridge',
+  publisher: 'GrowthBridge',
   category: 'technology',
   robots: { index: true, follow: true },
   alternates: { canonical: '/' },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning className="scroll-smooth">
-      <head>
-        {/*
-          Applies the correct theme BEFORE paint:
-          - Public routes → light by default (gb_theme), dark optional
-          - Admin routes  → dark by default (gb_admin_theme), light optional
-        */}
-        <ThemeFlashScript />
-      </head>
-      <body
-        className="antialiased min-h-screen flex flex-col transition-colors duration-300 bg-[var(--surface-page)] text-[var(--text-primary)]"
-      >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'Organization',
-              name: 'Growthbridge Virtual Organization',
-              url: publicConfig.NEXT_PUBLIC_SITE_URL,
-              description: defaultSeo.description,
-              slogan: 'Bridging Skills. Driving Growth.',
-            }),
-          }}
-        />
-        {/* Public-scoped theme (default light). Admin layout nests its own provider. */}
+      <head><link rel="apple-touch-startup-image" href="/icons/apple-splash-portrait.png" media="(orientation: portrait)" /></head>
+      <body className="antialiased min-h-screen flex flex-col transition-colors duration-300 bg-[var(--surface-page)] text-[var(--text-primary)]">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          '@context': 'https://schema.org', '@type': 'Organization', name: 'Growthbridge Virtual Organization',
+          url: publicConfig.NEXT_PUBLIC_SITE_URL, description: defaultSeo.description,
+          slogan: 'Youth Skills. Digital Solutions. Stronger Communities.',
+        }) }} />
         <ServiceWorkerRegistration />
-        <ThemeProvider scope="public">
-          <QueryProvider>
-            <ToastProvider>
-              <ShortlistProvider>
-                <GlobalErrorBoundary>
-                  <PublicShell>{children}</PublicShell>
-                </GlobalErrorBoundary>
-              </ShortlistProvider>
-            </ToastProvider>
-          </QueryProvider>
-        </ThemeProvider>
+        <ThemeProvider scope="public"><QueryProvider><ToastProvider><ShortlistProvider><GlobalErrorBoundary><PublicShell>{children}</PublicShell></GlobalErrorBoundary></ShortlistProvider></ToastProvider></QueryProvider></ThemeProvider>
       </body>
     </html>
   );
