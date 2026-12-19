@@ -17,15 +17,15 @@ test.describe('Public SEO and PWA delivery', () => {
     ]));
   });
 
-  test('serves the GrowthBridge touch icon and branded launch artwork', async ({ request }) => {
+  test('serves PNG touch and portrait splash artwork for Apple devices', async ({ request }) => {
     const [touchIcon, splash] = await Promise.all([
-      request.get('/icons/apple-touch-icon.svg'),
-      request.get('/icons/apple-splash.svg'),
+      request.get('/icons/apple-touch-icon-v2.png'),
+      request.get('/icons/apple-splash-portrait.png'),
     ]);
     expect(touchIcon.ok()).toBeTruthy();
-    expect(touchIcon.headers()['content-type']).toContain('image/svg+xml');
+    expect(touchIcon.headers()['content-type']).toContain('image/png');
     expect(splash.ok()).toBeTruthy();
-    expect(await splash.text()).toContain('GROWTHBRIDGE');
+    expect(splash.headers()['content-type']).toContain('image/png');
   });
 
   test('serves the public offline fallback and service worker', async ({ request }) => {
