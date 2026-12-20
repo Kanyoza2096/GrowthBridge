@@ -11,6 +11,23 @@ import { useServices } from '@/lib/api/hooks/useServices';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { PublicEmptyState } from '@/components/shared/PublicEmptyState';
 
+// Reliable photographic fallbacks keep every division visually represented
+// even when a service record has no custom cover image in the CMS.
+const SERVICE_COVER_IMAGES: Record<string, string> = {
+  digital: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85',
+  business: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85',
+  talent: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=85',
+  community: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=85',
+  events: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1000&q=85',
+};
+
+function getServiceCover(service: { image?: string | null; slug?: string; division?: string }) {
+  if (service.image) return service.image;
+  const key = (service.division || service.slug || '').toLowerCase();
+  const match = Object.keys(SERVICE_COVER_IMAGES).find((name) => key.includes(name));
+  return SERVICE_COVER_IMAGES[match || 'digital'];
+}
+
 export function ServicesPreview() {
   const { data: services, isLoading } = useServices();
 
@@ -41,10 +58,19 @@ export function ServicesPreview() {
               <ScrollReveal key={service.id} delay={index * 100}>
                 <Card variant="glass" hoverEffect className="h-full flex flex-col justify-between group p-6">
                   <div className="space-y-4">
-                    {service.image ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={service.image} alt={service.title} loading="lazy" className="w-full h-36 rounded-xl object-cover" />
-                    ) : null}
+                    <div className="relative -mx-6 -mt-6 mb-5 overflow-hidden rounded-t-2xl">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={getServiceCover(service)}
+                        alt={`${service.title} — ${service.division} service cover`}
+                        loading="lazy"
+                        className="w-full h-44 sm:h-48 object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#123B5D]/75 via-[#123B5D]/10 to-transparent" />
+                      <span className="absolute bottom-3 left-4 text-xs font-bold tracking-wider text-white/95 uppercase">
+                        {service.division}
+                      </span>
+                    </div>
                     <div className="flex items-center justify-between">
                       <div className="w-12 h-12 rounded-2xl bg-gradient-brand flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform">
                         <span className="font-bold text-lg">0{service.order}</span>
