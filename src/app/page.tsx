@@ -5,6 +5,7 @@ import { ServicesPreview } from '@/components/home/ServicesPreview';
 import { WhyGrowthbridge } from '@/components/home/WhyGrowthbridge';
 import { HowWeCreateImpact } from '@/components/home/HowWeCreateImpact';
 import { ProjectsShowcase } from '@/components/home/ProjectsShowcase';
+import { LatestInsights } from '@/components/home/LatestInsights';
 import { Testimonials } from '@/components/home/Testimonials';
 import { SocialFeedAggregator } from '@/components/home/SocialFeedAggregator';
 import { CTASection } from '@/components/home/CTASection';
@@ -19,6 +20,7 @@ export default function HomePage() {
       <WhyGrowthbridge />
       <HowWeCreateImpact />
       <ProjectsShowcase />
+      <LatestInsights />
       <Testimonials />
       <SocialFeedAggregator />
       <CTASection />
