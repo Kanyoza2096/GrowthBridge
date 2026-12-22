@@ -3,18 +3,16 @@ import { cache } from 'react';
 import { notFound } from 'next/navigation';
 import ClientServiceDetail from './ClientServiceDetail';
 import { ServicesRepository } from '@/repositories/services.repository';
-import { getDivisionServiceBySlug } from '@/lib/constants/service-divisions';
+import { resolvePublicServiceBySlug } from '@/lib/constants/service-divisions';
 
 export const runtime = 'edge';
 const repo = new ServicesRepository();
 // Navigation uses stable division slugs, while Supabase stores individual
 // catalogue offerings. Resolve the five core division profiles first, then
 // fall back to the editable Supabase catalogue for individual service pages.
-const getServiceBySlug = cache(async (slug: string) => {
-  const division = getDivisionServiceBySlug(slug);
-  if (division) return division;
-  return repo.getBySlug(slug);
-});
+const getServiceBySlug = cache((slug: string) =>
+  resolvePublicServiceBySlug(slug, (catalogueSlug) => repo.getBySlug(catalogueSlug))
+);
 
 export async function generateMetadata({
   params,
