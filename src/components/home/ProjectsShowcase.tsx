@@ -7,7 +7,7 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
-import { ScrollReveal } from '@/components/shared/ScrollReveal';
+import { StaggerGroup, StaggerItem } from '@/components/shared/motion/Reveal';
 import { useProjects } from '@/lib/api/hooks/useProjects';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { PublicEmptyState } from '@/components/shared/PublicEmptyState';
@@ -48,9 +48,9 @@ export function ProjectsShowcase() {
             description="Verified project case studies will appear here as they are published."
           />
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
+          <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
             {featuredProjects.map((project, idx) => (
-              <ScrollReveal key={project.id} delay={idx * 150}>
+              <StaggerItem key={project.id} index={idx} staggerMs={105} duration={650} distance={18}>
                 <Card variant="glass" hoverEffect className="h-full flex flex-col justify-between group p-0 overflow-hidden">
                   {/* Selected Media Library cover, with branded fallback */}
                   <div className="h-44 bg-gradient-brand p-6 flex flex-col justify-between relative overflow-hidden">
@@ -112,9 +112,9 @@ export function ProjectsShowcase() {
                     </div>
                   </div>
                 </Card>
-              </ScrollReveal>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         )}
       </Container>
     </section>
