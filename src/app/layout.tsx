@@ -3,6 +3,7 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/plus-jakarta-sans';
 import '@fontsource-variable/jetbrains-mono';
 import './globals.css';
+import './motion.css';
 import { QueryProvider } from '@/components/providers/QueryProvider';
 import { ToastProvider } from '@/components/providers/ToastProvider';
 import { ShortlistProvider } from '@/components/talent/TalentShortlistDrawer';
