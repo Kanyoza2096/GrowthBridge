@@ -11,8 +11,8 @@ describe('shared motion primitives', () => {
       </StaggerItem>
     );
 
-    expect(markup).toContain('--gb-reveal-delay:205ms');
-    expect(markup).toContain('--gb-reveal-duration:620ms');
+    expect(markup).toMatch(/--gb-reveal-delay:\\s*205ms/);
+    expect(markup).toMatch(/--gb-reveal-duration:\\s*620ms/);
     expect(markup).toContain('Service card');
   });
 
