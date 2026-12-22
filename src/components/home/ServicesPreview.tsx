@@ -11,22 +11,7 @@ import { useServices } from '@/lib/api/hooks/useServices';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { PublicEmptyState } from '@/components/shared/PublicEmptyState';
 
-// Reliable photographic fallbacks keep every division visually represented
-// even when a service record has no custom cover image in the CMS.
-const SERVICE_COVER_IMAGES: Record<string, string> = {
-  digital: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85',
-  business: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85',
-  talent: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=85',
-  community: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=85',
-  events: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1000&q=85',
-};
-
-function getServiceCover(service: { image?: string | null; slug?: string; division?: string }) {
-  if (service.image) return service.image;
-  const key = (service.division || service.slug || '').toLowerCase();
-  const match = Object.keys(SERVICE_COVER_IMAGES).find((name) => key.includes(name));
-  return SERVICE_COVER_IMAGES[match || 'digital'];
-}
+import { getServiceCover } from '@/lib/utils/service-cover';
 
 export function ServicesPreview() {
   const { data: services, isLoading } = useServices();
