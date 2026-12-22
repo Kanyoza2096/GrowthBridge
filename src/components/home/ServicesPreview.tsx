@@ -6,11 +6,10 @@ import { Container } from '@/components/ui/Container';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { ScrollReveal } from '@/components/shared/ScrollReveal';
+import { StaggerGroup, StaggerItem } from '@/components/shared/motion/Reveal';
 import { useServices } from '@/lib/api/hooks/useServices';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { PublicEmptyState } from '@/components/shared/PublicEmptyState';
-
 import { getServiceCover } from '@/lib/utils/service-cover';
 
 export function ServicesPreview() {
@@ -38,9 +37,9 @@ export function ServicesPreview() {
             description="Verified service information will appear here when the public data service is available."
           />
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
+          <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
             {services.map((service, index) => (
-              <ScrollReveal key={service.id} delay={index * 100}>
+              <StaggerItem key={service.id} index={index} staggerMs={85} duration={620} distance={20}>
                 <Card variant="glass" hoverEffect className="h-full flex flex-col justify-between group p-6">
                   <div className="space-y-4">
                     <div className="relative -mx-6 -mt-6 mb-5 overflow-hidden rounded-t-2xl">
@@ -77,12 +76,11 @@ export function ServicesPreview() {
                       {service.description}
                     </p>
 
-                    {/* Features list bullet preview */}
                     <ul className="space-y-1.5 pt-2 border-t border-[var(--border-subtle)]">
                       {service.features.slice(0, 3).map((feature) => (
                         <li key={feature} className="flex items-center text-xs text-[var(--text-secondary)]">
                           <svg className="w-3.5 h-3.5 text-[var(--gb-green-600)] mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0L3.293 9.293a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                           </svg>
                           <span>{feature}</span>
                         </li>
@@ -102,9 +100,9 @@ export function ServicesPreview() {
                     </Link>
                   </div>
                 </Card>
-              </ScrollReveal>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         )}
       </Container>
     </section>
