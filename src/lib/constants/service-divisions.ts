@@ -179,3 +179,17 @@ export const DIVISION_SERVICES: Service[] = [
 export function getDivisionServiceBySlug(slug: string): Service | null {
   return DIVISION_SERVICES.find((service) => service.slug === slug) ?? null;
 }
+
+
+/**
+ * Resolve stable division routes before consulting the individual service
+ * catalogue. The callback is used for all non-division service slugs.
+ */
+export async function resolvePublicServiceBySlug(
+  slug: string,
+  catalogueLookup: (slug: string) => Promise<Service | null>,
+): Promise<Service | null> {
+  const division = getDivisionServiceBySlug(slug);
+  if (division) return division;
+  return catalogueLookup(slug);
+}
