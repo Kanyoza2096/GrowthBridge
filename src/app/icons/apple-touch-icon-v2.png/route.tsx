@@ -1,7 +1,6 @@
 import { ImageResponse } from 'next/og';
 export const runtime = 'edge';
-export const size = { width: 180, height: 180 };
-export const contentType = 'image/png';
+const size = { width: 180, height: 180 };
 export async function GET() {
   return new ImageResponse(
     <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(145deg, #123B5D 0%, #0F6A59 100%)', borderRadius: 36 }}>
