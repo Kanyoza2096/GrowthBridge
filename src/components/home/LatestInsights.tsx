@@ -6,7 +6,7 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
-import { ScrollReveal } from '@/components/shared/ScrollReveal';
+import { StaggerGroup, StaggerItem } from '@/components/shared/motion/Reveal';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { PublicEmptyState } from '@/components/shared/PublicEmptyState';
 import { useBlogPosts } from '@/lib/api/hooks/useBlogPosts';
@@ -31,9 +31,9 @@ export function LatestInsights() {
         ) : latestPosts.length === 0 ? (
           <PublicEmptyState title="New insights are on the way" description="Our latest articles and practical resources will appear here when published." />
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+          <StaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
             {latestPosts.map((post, index) => (
-              <ScrollReveal key={post.id} delay={index * 120}>
+              <StaggerItem key={post.id} index={index} staggerMs={95} duration={640} distance={16}>
                 <Card variant="glass" hoverEffect className="h-full flex flex-col group p-0">
                   <Link href={`/blog/${post.slug}`} className="block relative overflow-hidden aspect-[16/10] bg-gradient-brand" aria-label={`Read ${post.title}`}>
                     {post.image ? <img src={post.image} alt={post.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" /> :
@@ -52,9 +52,9 @@ export function LatestInsights() {
                     </div>
                   </div>
                 </Card>
-              </ScrollReveal>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         )}
       </Container>
     </section>
