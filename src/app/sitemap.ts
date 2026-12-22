@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { createAdminClient } from '@/lib/supabase/server';
 import { publicConfig } from '@/lib/config/public';
+import { DIVISION_SERVICES } from '@/lib/constants/service-divisions';
 
 const SITE_URL = new URL(publicConfig.NEXT_PUBLIC_SITE_URL).origin;
 const PAGE_SIZE = 1000;
@@ -38,6 +39,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/blog`, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${SITE_URL}/projects`, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/services`, changeFrequency: 'weekly', priority: 0.8 },
+    ...DIVISION_SERVICES.map((service) => ({
+      url: `${SITE_URL}/services/${encodeURIComponent(service.slug)}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
     { url: `${SITE_URL}/team`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${SITE_URL}/talent-hub`, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${SITE_URL}/privacy`, changeFrequency: 'yearly', priority: 0.3 },
@@ -87,7 +93,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: 'monthly' as const,
         priority: 0.6,
       })),
-      ...services.map((row) => ({
+      ...services.filter((row) => !DIVISION_SERVICES.some((division) => division.slug === row.slug)).map((row) => ({
         url: `${SITE_URL}/services/${encodeURIComponent(row.slug)}`,
         lastModified: row.updated_at || undefined,
         changeFrequency: 'monthly' as const,
