@@ -6,7 +6,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { AnimatedBridge } from '@/components/shared/AnimatedBridge';
-import { ScrollReveal } from '@/components/shared/ScrollReveal';
+import { StaggerGroup, StaggerItem } from '@/components/shared/motion/Reveal';
 
 type PublicSiteConfig = {
   organization: { name: string; tagline: string; description: string; logo: string };
@@ -62,27 +62,27 @@ export function HeroSection() {
 
       <Container size="lg" className="relative z-10">
         <div className="hero-grid">
-          <div className="max-w-3xl">
-            <ScrollReveal direction="down">
+          <StaggerGroup className="max-w-3xl">
+            <StaggerItem direction="down" distance={14} duration={560}>
               <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/7 border border-white/12 text-white/80 text-[10px] sm:text-xs font-bold uppercase tracking-[.13em]">
                 <span className="gb-hero-status-dot w-2 h-2 rounded-full bg-[var(--gb-green-400)] shadow-[0_0_0_5px_rgba(52,211,153,.10)]" />
                 {badge}
               </div>
-            </ScrollReveal>
+            </StaggerItem>
 
-            <ScrollReveal delay={100}>
+            <StaggerItem index={1} staggerMs={105} delay={35} distance={20} duration={680}>
               <h1 className="public-display mt-7 text-[clamp(2.8rem,7vw,5.8rem)] font-black text-white leading-[.98]">
                 {mainLine}{accentLine ? <> <span className="text-gradient-gb">{accentLine}</span></> : null}
               </h1>
-            </ScrollReveal>
+            </StaggerItem>
 
-            <ScrollReveal delay={180}>
+            <StaggerItem index={2} staggerMs={105} delay={35} distance={16}>
               <p className="mt-7 text-base sm:text-lg md:text-xl text-white/72 max-w-2xl leading-relaxed">
                 {sub}
               </p>
-            </ScrollReveal>
+            </StaggerItem>
 
-            <ScrollReveal delay={260}>
+            <StaggerItem index={3} staggerMs={105} delay={35} distance={14}>
               <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <Link href={primaryUrl}>
                   <Button size="lg" variant="accent" fullWidth className="sm:w-auto gb-hero-primary-cta">
@@ -96,22 +96,22 @@ export function HeroSection() {
                   </Button>
                 </Link>
               </div>
-            </ScrollReveal>
+            </StaggerItem>
 
-            <ScrollReveal delay={340}>
+            <StaggerItem index={4} staggerMs={105} delay={35} distance={12} duration={620}>
               <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-white/55">
                 {trustItems.map((item, index) => <React.Fragment key={`${item}-${index}`}><span className="gb-hero-trust-item" style={{ animationDelay: `${index * 120}ms` }}>{item}</span>{index < trustItems.length - 1 && <span aria-hidden="true">•</span>}</React.Fragment>)}
               </div>
-            </ScrollReveal>
-          </div>
+            </StaggerItem>
+          </StaggerGroup>
 
-          <ScrollReveal delay={220} direction="left">
+          <StaggerItem delay={240} direction="left" distance={22} duration={760}>
             <div className="hero-art-frame">
               <div className="hero-bridge-stage" aria-hidden="false">
                 <AnimatedBridge slides={data?.homepage?.bridgeSlides} autoplayMs={data?.homepage?.bridgeAutoplayMs} />
               </div>
             </div>
-          </ScrollReveal>
+          </StaggerItem>
         </div>
       </Container>
     </section>
